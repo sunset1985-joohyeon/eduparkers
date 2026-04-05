@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #d6006e;
+  --primary-light: #ff1a8c;
+  --primary-dark: #a80057;
+  --primary-bg: rgba(214, 0, 110, 0.06);
+  --bg: #f0f2f5;
+  --card-bg: #ffffff;
+  --text: #1a1a2e;
+  --text-secondary: #666680;
+  --border: #e0e0e8;
+  --success: #00b894;
+  --danger: #e74c3c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ─── OMR 버블 ─── */
+.mc-bubble {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+  background: white;
+}
+.mc-bubble:hover {
+  background: var(--primary-bg);
+  transform: scale(1.1);
+}
+.mc-bubble.selected {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 0 8px rgba(214, 0, 110, 0.3);
+}
+
+.sa-bubble {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+  background: white;
+}
+.sa-bubble:hover {
+  background: var(--primary-bg);
+  transform: scale(1.1);
+}
+.sa-bubble.selected {
+  background: var(--primary);
+  color: white;
+}
+
+/* ─── Timer ─── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.timer-warning {
+  animation: pulse 1s infinite;
+}
+
+/* ─── Modal ─── */
+@keyframes modalIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.modal-animate {
+  animation: modalIn 0.3s ease;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #aaa; }
